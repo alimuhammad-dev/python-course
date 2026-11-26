@@ -1,0 +1,6 @@
+:root {
+  color-scheme: dark;
+  --bg:#0F172A; --panel:#111827; --card:#1E293B; --blue:#38BDF8; --violet:#818CF8;
+  --text:#F8FAFC; --muted:#94A3B8; --line:#334155; --space:1.25rem; --radius:14px;
+  --sans:Inter,"Segoe UI",sans-serif; --mono:Consolas,monospace; --motion:160ms ease;
+}

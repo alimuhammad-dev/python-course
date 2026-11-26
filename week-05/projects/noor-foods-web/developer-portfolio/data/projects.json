@@ -1,0 +1,217 @@
+[
+  {
+    "name": "Weather App",
+    "category": "Frontend Development",
+    "stack": [
+      "React.js",
+      "JavaScript",
+      "CSS",
+      "REST API"
+    ],
+    "description": "A responsive weather application that retrieves and displays current weather conditions based on the user's selected city.",
+    "status": "Completion unverified",
+    "features": [
+      "External API integration.",
+      "City-based weather search.",
+      "Loading states.",
+      "Error handling.",
+      "Responsive interface."
+    ],
+    "future": [],
+    "live": "",
+    "details": "pages/projects/weather-app.html"
+  },
+  {
+    "name": "React To-Do List",
+    "category": "Frontend Development",
+    "stack": [
+      "React.js",
+      "JavaScript",
+      "React Hooks",
+      "CSS"
+    ],
+    "description": "A task management application demonstrating component composition, controlled forms and React state management.",
+    "status": "Completion unverified",
+    "features": [
+      "A task management application demonstrating component composition, controlled forms and React state management."
+    ],
+    "future": [],
+    "live": "",
+    "details": "pages/projects/react-to-do-list.html"
+  },
+  {
+    "name": "NFT Marketplace UI",
+    "category": "Frontend Development",
+    "stack": [
+      "HTML5",
+      "CSS3",
+      "Flexbox",
+      "CSS Grid"
+    ],
+    "description": "A responsive marketplace landing page showcasing frontend layout, semantic HTML and custom CSS.",
+    "status": "Completion unverified",
+    "features": [
+      "A responsive marketplace landing page showcasing frontend layout, semantic HTML and custom CSS."
+    ],
+    "future": [],
+    "live": "",
+    "details": "pages/projects/nft-marketplace-ui.html"
+  },
+  {
+    "name": "Personal Portfolio — React Version",
+    "category": "Frontend Development",
+    "stack": [
+      "React.js",
+      "JavaScript",
+      "CSS",
+      "Vercel"
+    ],
+    "description": "My existing deployed developer portfolio showcasing my professional background and technical projects.",
+    "status": "Completed",
+    "features": [
+      "My existing deployed developer portfolio showcasing my professional background and technical projects."
+    ],
+    "future": [],
+    "live": "https://ali-saeed-portfolio-19.vercel.app/",
+    "details": "pages/projects/personal-portfolio-react-version.html"
+  },
+  {
+    "name": "Product Listing and Shopping Cart",
+    "category": "Frontend Development",
+    "stack": [
+      "React.js",
+      "JavaScript",
+      "React Router",
+      "JSON",
+      "CSS"
+    ],
+    "description": "A React storefront with category filtering, product pages and a shopping cart.",
+    "status": "Completion unverified",
+    "features": [
+      "Product listing.",
+      "Category filtering.",
+      "Dynamic product routes.",
+      "Add-to-cart functionality.",
+      "Reusable components."
+    ],
+    "future": [],
+    "live": "",
+    "details": "pages/projects/product-listing-and-shopping-cart.html"
+  },
+  {
+    "name": "Notes Application",
+    "category": "Frontend Development",
+    "stack": [
+      "React.js",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "A React-based application for creating and managing personal notes.",
+    "status": "Completion unverified",
+    "features": [
+      "A React-based application for creating and managing personal notes."
+    ],
+    "future": [],
+    "live": "",
+    "details": "pages/projects/notes-application.html"
+  },
+  {
+    "name": "Orders REST API",
+    "category": "Backend Development",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "Bruno"
+    ],
+    "description": "A REST API for managing customer orders for the Noor Foods learning scenario.",
+    "status": "Completion unverified",
+    "features": [
+      "CRUD operations.",
+      "Path and query parameters.",
+      "Request validation.",
+      "Order status filtering.",
+      "HTTP exception handling.",
+      "Partial updates.",
+      "Business rules for order deletion."
+    ],
+    "future": [],
+    "live": "",
+    "details": "pages/projects/orders-rest-api.html"
+  },
+  {
+    "name": "Products REST API",
+    "category": "Backend Development",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "Pydantic",
+      "Bruno"
+    ],
+    "description": "A product management API for practicing RESTful backend development and data validation.",
+    "status": "In development",
+    "features": [
+      "Product CRUD operations.",
+      "Category and price filtering.",
+      "Product summaries.",
+      "Validation.",
+      "API testing.",
+      "Business-rule enforcement."
+    ],
+    "future": [],
+    "live": "",
+    "details": "pages/projects/products-rest-api.html"
+  },
+  {
+    "name": "Noor Foods Database-Integrated API",
+    "category": "Backend Development / Database Engineering",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLModel",
+      "PostgreSQL",
+      "Docker",
+      "Bruno"
+    ],
+    "description": "A database-connected backend application for managing products, categories, customers, orders and inventory.",
+    "status": "In development",
+    "features": [
+      "Database connectivity.",
+      "SQLModel entities.",
+      "Database sessions.",
+      "Modular API routers.",
+      "Product and category endpoints.",
+      "Search and pagination.",
+      "Relational database queries.",
+      "Application logging.",
+      "Error handling."
+    ],
+    "future": [
+      "Database migrations.",
+      "Transaction-based order processing.",
+      "Authentication.",
+      "Automated integration testing.",
+      "Cloud deployment."
+    ],
+    "live": "",
+    "details": "pages/projects/noor-foods-api.html"
+  },
+  {
+    "name": "Northwind Database Practice",
+    "category": "Database Engineering",
+    "stack": [
+      "PostgreSQL",
+      "SQL",
+      "Docker",
+      "DBeaver"
+    ],
+    "description": "A database engineering learning project demonstrating relational SQL queries, filtering, joins and aggregation.",
+    "status": "Completion unverified",
+    "features": [
+      "A database engineering learning project demonstrating relational SQL queries, filtering, joins and aggregation."
+    ],
+    "future": [],
+    "live": "",
+    "details": "pages/projects/northwind-database-practice.html"
+  }
+]

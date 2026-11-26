@@ -1,0 +1,1 @@
+@media(max-width:760px){header nav{order:3;flex-basis:100%;column-gap:1rem;row-gap:.35rem}.hero figure{flex-basis:min(100%,340px)}.bar{gap:.8rem}.container{width:90%}} @media(min-width:761px){.deck>.learning-card{flex-basis:40%}.hero{gap:3rem}}

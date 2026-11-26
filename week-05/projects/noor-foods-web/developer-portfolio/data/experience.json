@@ -1,0 +1,42 @@
+[
+  {
+    "company": "United Sol Pvt Ltd",
+    "role": "Software Engineering Intern",
+    "duration": "April 2026 – July 2026",
+    "location": "Islamabad, Pakistan",
+    "responsibilities": [
+      "Developed reusable React.js components and user-facing application features.",
+      "Integrated REST APIs and managed dynamic application data.",
+      "Implemented state management with React Hooks and Context API.",
+      "Built responsive and cross-browser user interfaces.",
+      "Followed accessibility and clean-code practices.",
+      "Worked within an Agile/Scrum development environment."
+    ],
+    "technologies": [
+      "React.js",
+      "REST APIs",
+      "Context API"
+    ]
+  },
+  {
+    "company": "Webloop",
+    "role": "Frontend Development Intern",
+    "duration": "May 2025 – December 2025",
+    "location": "Rawalpindi, Pakistan",
+    "responsibilities": [
+      "Translated Figma designs into responsive and accurate web interfaces.",
+      "Developed interfaces using HTML, CSS, JavaScript and React.js.",
+      "Contributed to reusable frontend component libraries.",
+      "Supported maintainable and scalable frontend architecture.",
+      "Participated in sprint planning and code reviews.",
+      "Collaborated with team members to deliver application features."
+    ],
+    "technologies": [
+      "Figma",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React.js"
+    ]
+  }
+]

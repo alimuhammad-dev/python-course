@@ -1,0 +1,106 @@
+[
+  {
+    "category": "Frontend development",
+    "status": "Professional experience",
+    "skills": [
+      "HTML5",
+      "CSS3",
+      "Flexbox",
+      "CSS Grid",
+      "JavaScript ES6+",
+      "React.js",
+      "React Hooks",
+      "Context API",
+      "React Router",
+      "Responsive web design",
+      "Next.js fundamentals"
+    ]
+  },
+  {
+    "category": "Styling and UI development",
+    "status": "Practiced",
+    "skills": [
+      "Tailwind CSS",
+      "Bootstrap",
+      "Material UI",
+      "Figma-to-code implementation",
+      "Mobile-first design"
+    ]
+  },
+  {
+    "category": "Backend development — developing",
+    "status": "Currently learning",
+    "skills": [
+      "Python",
+      "FastAPI",
+      "REST API development",
+      "Pydantic",
+      "SQLModel",
+      "SQLAlchemy fundamentals",
+      "Node.js — learning",
+      "Express.js — learning"
+    ]
+  },
+  {
+    "category": "Databases",
+    "status": "Practiced",
+    "skills": [
+      "SQL",
+      "PostgreSQL",
+      "Relational database design",
+      "SQL joins and aggregations",
+      "Database relationships",
+      "MongoDB — learning"
+    ]
+  },
+  {
+    "category": "Development tools and infrastructure",
+    "status": "Practiced",
+    "skills": [
+      "Git",
+      "GitHub",
+      "Docker",
+      "WSL2",
+      "VS Code",
+      "npm",
+      "uv",
+      "Postman",
+      "Bruno",
+      "DBeaver",
+      "Chrome DevTools",
+      "Vercel"
+    ]
+  },
+  {
+    "category": "CMS",
+    "status": "Practiced",
+    "skills": [
+      "Strapi"
+    ]
+  },
+  {
+    "category": "Artificial intelligence — learning and planned",
+    "status": "Planned learning",
+    "skills": [
+      "Prompt engineering",
+      "OpenAI API",
+      "Claude API",
+      "Gemini API",
+      "LLM application development",
+      "Structured outputs",
+      "Retrieval-Augmented Generation",
+      "Embeddings and vector search",
+      "AI agents",
+      "Function calling",
+      "AI evaluation",
+      "Intelligent automation"
+    ]
+  },
+  {
+    "category": "Additional programming languages",
+    "status": "Practiced",
+    "skills": [
+      "C++"
+    ]
+  }
+]
