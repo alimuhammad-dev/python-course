@@ -1,4 +1,7 @@
 # Ali Muhammad Saeed — Portfolio
-Original editorial design, vanilla JS and custom CSS, with Tailwind 4/Vite integration configured. Open the separate standalone preview HTML directly, or serve this source folder with `python -m http.server 8000` and visit localhost:8000. For Tailwind/Vite: `npm install`, `npm run dev`, `npm run build`, `npm run preview`. Deploy dist to a static host. Run `npm test` for data checks.
 
-Edit src/data.js for projects, skills, training and experience. Edit index.html for profile/contact. Replace assets/resume.pdf after checking public contact details. Project visuals are illustrative, not screenshots. No project-specific repository links were fabricated. Contact uses mailto and copy email; no backend. Profile photo and certifications were not supplied. External UI packages were not installed due to network restrictions; the components are original. Tailwind compilation and Vite production build could not be verified. Node data tests passed (2/2). Browser localhost navigation blocked by environment. No Lighthouse or cross-browser claims.
+A responsive React portfolio built with Vite and Tailwind CSS. Run `npm install` and `npm run dev` to start the development server. Run `npm test` for content checks, `npm run build` to generate the static site in `dist/`, and `npm run preview` to serve the production build locally.
+
+Edit `src/data.js` for projects, skills, training modules and experience. Page sections and interactive components live in `src/components/`. Replace `assets/resume.pdf` to update both résumé links. Contact uses the visitor’s email client and includes a copy-email action.
+
+With Google Chrome installed, run `npm run test:browser` to build the site and check navigation, keyboard focus, and project dialogs in headless Chrome.

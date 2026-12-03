@@ -1,3 +1,11 @@
+export const profile = {
+  github: "https://github.com/alimuhammad-dev",
+  linkedin: "https://www.linkedin.com/in/ali-muhammad-saeed",
+  email: "hnz.syed001@gmail.com",
+};
+
+export const projectCategories = ["Frontend", "Backend", "Full-Stack", "AI & Automation"];
+
 export const projects = [
   {
     title: "Noor Foods API",
