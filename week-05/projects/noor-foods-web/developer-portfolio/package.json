@@ -1,0 +1,40 @@
+{
+  "name": "ali-engineering-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . && stylelint src/**/*.css && html-validate index.html",
+    "format": "prettier --write src tests index.html *.js *.json",
+    "format:check": "prettier --check src tests index.html *.js *.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:visual": "playwright test --config=playwright.visual.js",
+    "test:ui": "playwright test --ui",
+    "test:report": "playwright show-report"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "daisyui": "^5.8.2"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "happy-dom": "^21.0.4",
+    "html-validate": "^11.22.1",
+    "lighthouse": "^13.6.0",
+    "prettier": "^3.10.1",
+    "stylelint": "^18.1.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
+  }
+}

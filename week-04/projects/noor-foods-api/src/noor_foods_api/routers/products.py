@@ -2,9 +2,11 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Query, Response, status
 
+from sqlmodel import select
+
 from .. import crud
 from ..dependencies import ProductDep, SessionDep
-from ..models import ProductCreate, ProductRead, ProductUpdate
+from ..models import Supplier, ProductCreate, ProductRead, ProductUpdate
 
 router = APIRouter(prefix="/products", tags=["products"])
 
@@ -26,6 +28,16 @@ def list_products(
         limit=limit,
         offset=offset,
     )
+
+
+@router.get("/suppliers")
+def supplier_options(session: SessionDep) -> list[dict]:
+    return [
+        {"id": supplier_id, "name": name}
+        for supplier_id, name in session.exec(
+            select(Supplier.supplier_id, Supplier.name).order_by(Supplier.name)
+        )
+    ]
 
 
 @router.get("/{product_id}", response_model=ProductRead)

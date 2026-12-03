@@ -1,0 +1,324 @@
+[
+  {
+    "id": "noor-foods-api",
+    "slug": "noor-foods-api",
+    "title": "Noor Foods API",
+    "category": "Backend",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "SQLModel"
+    ],
+    "description": "A relational API for the products, customers and orders of a food distributor.",
+    "problem": "Separate inventory records and order data need a consistent interface.",
+    "solution": "FastAPI routers share a database session and delegate queries to a CRUD layer. SQLModel separates database entities from the data returned to clients.",
+    "features": [
+      "Filter products by category, availability or search text.",
+      "Page through orders by customer, status or city.",
+      "Create, update and delete product records."
+    ],
+    "challenge": "Foreign keys connect each order line to a product. A database constraint failure returns a conflict response.",
+    "lesson": "Keep response models small even when the database relationships are rich.",
+    "future": "Add integration tests around writes and order transactions.",
+    "githubUrl": null,
+    "featured": true,
+    "status": "In development",
+    "screenshots": [],
+    "validation": "Reviewed route handlers, response models, SQLModel relationships and database conflict handling in the local project.",
+    "endpoints": [
+      [
+        "GET",
+        "/products",
+        "Search or filter the catalogue"
+      ],
+      [
+        "POST",
+        "/products",
+        "Create a product"
+      ],
+      [
+        "PATCH",
+        "/products/{product_id}",
+        "Apply a partial update"
+      ],
+      [
+        "GET",
+        "/orders",
+        "Filter and paginate orders"
+      ],
+      [
+        "GET",
+        "/orders/{order_id}",
+        "Read one order and its items"
+      ]
+    ],
+    "example": [
+      "GET /categories/999999",
+      "404  {\"detail\": \"Category not found\"}"
+    ]
+  },
+  {
+    "id": "product-listing-and-shopping-cart",
+    "slug": "product-listing-and-shopping-cart",
+    "title": "Dessert storefront",
+    "category": "Frontend",
+    "technologies": [
+      "React",
+      "React Router",
+      "JavaScript"
+    ],
+    "description": "A product catalogue that keeps dessert quantities in sync across its listing and detail views.",
+    "problem": "Customers need to inspect a dessert and add it without losing their other selections.",
+    "solution": "A shared cart lives above the routes. The catalogue and detail page update the same item by ID.",
+    "features": [
+      "Browse a local product catalogue.",
+      "Open individual product details.",
+      "Add a product and see the quantity update."
+    ],
+    "challenge": "Separate screens need to agree on the quantity of each product.",
+    "lesson": "Lifting cart state above the router keeps both views consistent within the session.",
+    "future": "Persist the basket across reloads.",
+    "githubUrl": "https://github.com/alimuhammad-dev/food-menu-items",
+    "featured": true,
+    "status": "Practice project",
+    "screenshots": [
+      {
+        "src": "assets/projects/storefront-desktop.webp",
+        "caption": "Desktop interface",
+        "alt": "desktop layout of Dessert storefront"
+      },
+      {
+        "src": "assets/projects/storefront-mobile.webp",
+        "caption": "Mobile interface",
+        "alt": "mobile layout of Dessert storefront"
+      }
+    ],
+    "validation": "Reviewed the implementation in the project source."
+  },
+  {
+    "id": "browser-extensions-manager",
+    "slug": "browser-extensions-manager",
+    "title": "Browser extensions manager",
+    "category": "Frontend",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "description": "A responsive control panel for filtering, toggling and removing extension cards.",
+    "problem": "A collection of extensions can be hard to scan when active and inactive items look alike.",
+    "solution": "DOM event handlers connect filter buttons, toggles and removal controls to the card collection.",
+    "features": [
+      "Switch between active, inactive and all extensions.",
+      "Toggle an extension or remove its card.",
+      "Switch between light and dark themes."
+    ],
+    "challenge": "An item can change status while a filter is active.",
+    "lesson": "Keeping filter rules near the toggle behavior makes the interaction easier to follow.",
+    "future": "Add browser-level tests for changes made while filtering.",
+    "githubUrl": "https://github.com/alimuhammad-dev/browser-extension-manager-ui-",
+    "featured": false,
+    "status": "Practice project",
+    "screenshots": [
+      {
+        "src": "assets/projects/extensions-desktop.webp",
+        "caption": "Desktop interface",
+        "alt": "desktop layout of Browser extensions manager"
+      },
+      {
+        "src": "assets/projects/extensions-mobile.webp",
+        "caption": "Mobile interface",
+        "alt": "mobile layout of Browser extensions manager"
+      }
+    ],
+    "validation": "Reviewed the implementation in the project source."
+  },
+  {
+    "id": "orders-api",
+    "slug": "orders-api",
+    "title": "Orders management API",
+    "category": "Backend",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "Pydantic"
+    ],
+    "description": "An in-memory exercise in filtering orders and protecting accounting records.",
+    "problem": "Deleting a delivered order would remove a record needed for accounting.",
+    "solution": "A typed order model and two active routes provide listing and guarded deletion.",
+    "features": [
+      "Filter by order status and limit.",
+      "Return a conflict for delivered orders.",
+      "Return a missing-record error for an unknown ID."
+    ],
+    "challenge": "The route must distinguish a missing order from a protected order.",
+    "lesson": "Distinct HTTP statuses let a client explain the actual outcome.",
+    "future": "Replace the in-memory collection with persistent storage.",
+    "githubUrl": "https://github.com/alimuhammad-dev/python-course/tree/main/week-03/orders-api",
+    "featured": false,
+    "status": "Practice project",
+    "screenshots": [],
+    "validation": "Reviewed the implementation in the project source.",
+    "endpoints": [
+      [
+        "GET",
+        "/orders",
+        "List or filter orders"
+      ],
+      [
+        "DELETE",
+        "/orders/{order_id}",
+        "Remove an undelivered order"
+      ]
+    ]
+  },
+  {
+    "id": "products-api",
+    "slug": "products-api",
+    "title": "Products management API",
+    "category": "Backend",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "Pydantic"
+    ],
+    "description": "An inventory exercise combining catalogue filters, partial updates and stock summaries.",
+    "problem": "Inventory changes need validation, and products with stock must remain in the catalogue.",
+    "solution": "Pydantic models describe create and patch operations. Stock totals are derived from the in-memory product collection.",
+    "features": [
+      "Filter by category or maximum price.",
+      "Calculate stock value and counts by category.",
+      "Prevent deletion of stocked products."
+    ],
+    "challenge": "A partial edit must preserve omitted fields.",
+    "lesson": "Separate input models make optional updates explicit.",
+    "future": "Persist inventory and verify concurrent updates.",
+    "githubUrl": "https://github.com/alimuhammad-dev/python-course/tree/main/week-03/products-api",
+    "featured": false,
+    "status": "Practice project",
+    "screenshots": [],
+    "validation": "Reviewed the implementation in the project source.",
+    "endpoints": [
+      [
+        "GET",
+        "/products",
+        "List products"
+      ],
+      [
+        "POST",
+        "/products",
+        "Create a product"
+      ],
+      [
+        "GET",
+        "/summary",
+        "Get counts and stock value"
+      ]
+    ]
+  },
+  {
+    "id": "weather-app",
+    "slug": "weather-app",
+    "title": "City weather",
+    "category": "Frontend",
+    "technologies": [
+      "React",
+      "JavaScript",
+      "Weather API"
+    ],
+    "description": "A city-based weather lookup that renders current conditions from an external service.",
+    "problem": "A city name must be translated into weather data returned asynchronously.",
+    "solution": "A React component tracks the search term and retrieved city data, then renders temperature information.",
+    "features": [
+      "City-based lookup.",
+      "State-driven weather output."
+    ],
+    "challenge": "An external response can arrive after a user changes the query.",
+    "lesson": "Isolate remote-data handling from presentation.",
+    "future": "Move service credentials behind a server and test recovery from failed requests.",
+    "githubUrl": "https://github.com/alimuhammad-dev/weatherapp-reactjs",
+    "featured": false,
+    "status": "Practice project",
+    "screenshots": [],
+    "validation": "Reviewed the implementation in the project source."
+  },
+  {
+    "id": "react-to-do-list",
+    "slug": "react-to-do-list",
+    "title": "React to-do list",
+    "category": "Frontend",
+    "technologies": [
+      "React",
+      "JavaScript",
+      "React Hooks"
+    ],
+    "description": "A small task manager built around local state and controlled input.",
+    "problem": "A task list needs to reflect edits as the user types and changes tasks.",
+    "solution": "React Hooks connect a form to the list of tasks.",
+    "features": [
+      "Controlled input.",
+      "Component-based task list."
+    ],
+    "challenge": "Input state and saved tasks have different lifetimes.",
+    "lesson": "Give the form and the task collection distinct pieces of state.",
+    "future": "Save tasks between sessions.",
+    "githubUrl": "https://github.com/alimuhammad-dev/react-todolist",
+    "featured": false,
+    "status": "Practice project",
+    "screenshots": [],
+    "validation": "Reviewed the implementation in the project source."
+  },
+  {
+    "id": "nft-marketplace",
+    "slug": "nft-marketplace",
+    "title": "NFT marketplace UI",
+    "category": "Frontend",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "CSS Grid"
+    ],
+    "description": "A marketplace landing page built with semantic markup and hand-written responsive layouts.",
+    "problem": "A dense set of artwork and collection previews needs a readable visual hierarchy.",
+    "solution": "HTML sections and CSS layouts organize artwork into repeatable groups.",
+    "features": [
+      "Marketplace landing page.",
+      "Artwork and collection layouts."
+    ],
+    "challenge": "Cards with varied imagery need stable spacing.",
+    "lesson": "Explicit layout rules help preserve a predictable reading order.",
+    "future": "Audit smaller breakpoints and keyboard navigation.",
+    "githubUrl": "https://github.com/alimuhammad-dev/nft-marketplace",
+    "featured": false,
+    "status": "Practice project",
+    "screenshots": [],
+    "validation": "Reviewed the implementation in the project source."
+  },
+  {
+    "id": "react-portfolio",
+    "slug": "react-portfolio",
+    "title": "React portfolio",
+    "category": "Frontend",
+    "technologies": [
+      "React",
+      "JavaScript",
+      "CSS"
+    ],
+    "description": "An earlier portfolio that presents experience, skills and selected work.",
+    "problem": "Recruiters need a single place to find experience and contact information.",
+    "solution": "Separate React components organize the profile, navigation, skills and contact views.",
+    "features": [
+      "Component-based sections.",
+      "Professional experience and skills."
+    ],
+    "challenge": "Reusable cards should stay consistent as content grows.",
+    "lesson": "Keep repeatable information separate from layout.",
+    "future": "Extend the project write-ups with implementation details.",
+    "githubUrl": "https://github.com/alimuhammad-dev/my_portfolio",
+    "featured": false,
+    "status": "Previously deployed",
+    "screenshots": [],
+    "validation": "Reviewed the implementation in the project source."
+  }
+]

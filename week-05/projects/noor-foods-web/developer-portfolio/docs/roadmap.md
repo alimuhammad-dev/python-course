@@ -1,3 +1,3 @@
 # Roadmap
 
-Use the project template for full-stack SaaS, AI applications, RAG systems, agents and automation, the FDE capstone and production backend services. Add the relevant category to the directory when a project exists. For a future migration, render the existing JSON records at build time and preserve the page URLs.
+Add full-stack or AI projects to the catalog as source code, documentation or deployments become available. Record capstone progress in training and move it into the project showcase once there is an implementation to review. A future framework migration can reuse the structured data and should preserve public section and case study links.

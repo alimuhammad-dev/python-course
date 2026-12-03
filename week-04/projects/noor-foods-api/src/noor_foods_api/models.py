@@ -2,9 +2,9 @@
 from datetime import UTC, date, datetime, time
 from decimal import Decimal
 from enum import StrEnum
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal, TypedDict
 
-from pydantic import StringConstraints
+from pydantic import AfterValidator, HttpUrl, StringConstraints
 from sqlalchemy import DateTime, Text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Field, Relationship, SQLModel
@@ -30,11 +30,41 @@ class City(SQLModel, table=True):
 # CATEGORY
 # =========================
 
+CategoryName = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+CategoryDescription = Annotated[str, StringConstraints(strip_whitespace=True, max_length=300)]
+CategoryPhoto = Literal["auto", "grocery", "rice", "flour", "oil", "spices",
+                        "lentils", "tea", "dairy", "snacks", "beverages", "household", "frozen"]
+
+
+def validate_image_url(value: str) -> str:
+    return str(HttpUrl(value)) if value else ""
+
+
+CategoryImageUrl = Annotated[str, StringConstraints(strip_whitespace=True), AfterValidator(validate_image_url)]
+
+
+class CategoryCreate(SQLModel):
+    name: CategoryName
+    description: CategoryDescription = ""
+    photo: CategoryPhoto = "auto"
+    image_url: CategoryImageUrl = ""
+
+
+class CategoryUpdate(TypedDict, total=False):
+    name: CategoryName
+    description: CategoryDescription
+    photo: CategoryPhoto
+    image_url: CategoryImageUrl
+
+
 class Category(SQLModel, table=True):
     __tablename__ = "categories"
 
     category_id: int | None = Field(default=None, primary_key=True)
     name: str = Field(sa_type=Text, unique=True)
+    description: str = Field(default="", max_length=300)
+    photo: str = Field(default="auto", max_length=20)
+    image_url: str = Field(default="", sa_type=Text)
 
 
 # =========================
@@ -248,7 +278,7 @@ class Order(SQLModel, table=True):
 
     # Relationship to OrderItem
     items: list["OrderItem"] = Relationship(
-        back_populates="order"
+        back_populates="order", passive_deletes="all"
     )
 
     @property
@@ -315,6 +345,16 @@ class OrderItemRead(SQLModel):
 # =========================
 # ORDER RESPONSE
 # =========================
+
+class OrderCreate(SQLModel):
+    customer_id: int = Field(gt=0)
+    product_id: int = Field(gt=0)
+    quantity: int = Field(gt=0)
+
+
+class OrderUpdate(SQLModel):
+    status: OrderStatus
+
 
 class OrderRead(SQLModel):
     order_id: int

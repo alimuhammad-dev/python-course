@@ -1,0 +1,40 @@
+name: Portfolio checks
+on:
+  push:
+    paths:
+      - "week-05/projects/noor-foods-web/developer-portfolio/**"
+      - ".github/workflows/portfolio.yml"
+  pull_request:
+    paths:
+      - "week-05/projects/noor-foods-web/developer-portfolio/**"
+      - ".github/workflows/portfolio.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: week-05/projects/noor-foods-web/developer-portfolio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: week-05/projects/noor-foods-web/developer-portfolio/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-browser-reports
+          path: |
+            week-05/projects/noor-foods-web/developer-portfolio/playwright-report
+            week-05/projects/noor-foods-web/developer-portfolio/test-results
+          retention-days: 14

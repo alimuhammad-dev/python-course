@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products | Noor Foods</title>
+    <link rel="stylesheet" href="assets/styles/store.css" />
+    <script src="assets/scripts/shared/api.js" defer></script>
+    <script src="assets/scripts/shared/records.js" defer></script>
+    <script src="assets/scripts/pages/products.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="index.html"
+        ><b aria-hidden="true">N</b><strong>Noor Foods</strong></a
+      ><span class="admin">Administration</span>
+      <nav aria-label="Administration pages">
+        <a href="index.html"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#index"></use></svg
+          >Overview</a
+        >
+        <a href="products.html" aria-current="page"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#products"></use></svg
+          >Products</a
+        >
+        <a href="orders.html"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#orders"></use></svg
+          >Orders</a
+        >
+        <a href="categories.html"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#categories"></use></svg
+          >Categories</a
+        >
+      </nav>
+    </header>
+    <main id="products">
+      <header class="heading">
+        <h1>Products</h1>
+        <button id="create" type="button">Add product</button>
+      </header>
+      <section class="toolbar surface" aria-label="Filters and display options">
+        <form id="search-form" role="search">
+          <label
+            >Product name
+            <input type="search" name="search" placeholder="Search products"
+          /></label>
+          <label for="category"
+            >Category
+            <select id="category" name="category_id">
+              <option value="">All categories</option>
+            </select></label
+          >
+          <label
+            ><input type="checkbox" name="in_stock" value="true" /> In stock
+            only</label
+          >
+          <button type="submit">Search</button>
+          <button type="reset">Clear</button>
+        </form>
+        <nav id="paging" aria-label="Products pagination">
+          <label
+            >Products per page
+            <select id="page-size">
+              <option>20</option>
+              <option>40</option>
+              <option>60</option>
+              <option value="all">All</option>
+            </select>
+          </label>
+          <button id="previous" type="button" disabled>Previous</button>
+          <button id="next" type="button" disabled>Next</button>
+          <span role="status">Loading products...</span>
+        </nav>
+      </section>
+      <ul class="cards"></ul>
+      <div id="list-end" aria-hidden="true"></div>
+      <template id="card-template">
+        <li class="card surface">
+          <article>
+            <div class="card-media">
+              <img class="card-image" alt="" loading="lazy" /><span
+                class="card-status badge"
+              ></span>
+            </div>
+            <div class="card-body">
+              <p class="record-key"></p>
+              <h2 class="card-title"></h2>
+              <p class="card-detail"></p>
+            </div>
+            <dl class="facts"></dl>
+            <footer class="actions"></footer>
+          </article>
+        </li>
+      </template>
+      <dialog class="surface" aria-labelledby="dialog-title">
+        <form id="record-form">
+          <h2 id="dialog-title"></h2>
+          <p id="dialog-description"></p>
+          <fieldset>
+            <label>Name<input name="name" minlength="2" required /></label>
+            <label>SKU<input name="sku" minlength="3" required /></label>
+            <label>Category<select name="category_id" required></select></label>
+            <label>Supplier<select name="supplier_id" required></select></label>
+            <label
+              >Unit price (Rs)<input
+                name="unit_price"
+                type="number"
+                min="0.01"
+                max="99999999.99"
+                step="0.01"
+                required
+            /></label>
+            <label
+              >Stock quantity<input
+                name="stock_quantity"
+                type="number"
+                min="0"
+                value="0"
+                required
+            /></label>
+            <label
+              ><input name="is_discontinued" type="checkbox" />
+              Discontinued</label
+            >
+          </fieldset>
+          <p role="alert"></p>
+          <div class="actions">
+            <button type="button" id="close-dialog">Cancel</button>
+            <button type="submit" id="confirm">Save</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+node_modules
+dist
+docs/qa
+test-results
+playwright-report
+package-lock.json
+tests/visual/**/*-snapshots

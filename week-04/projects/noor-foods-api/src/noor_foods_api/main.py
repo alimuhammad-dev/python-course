@@ -1,10 +1,13 @@
 
 import logging
 import time
+from pathlib import Path
 from collections.abc import Awaitable, Callable
 
 from fastapi import FastAPI, Request, Response, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import IntegrityError
 
 from .config import configure_logging, get_settings
@@ -18,9 +21,20 @@ app = FastAPI(
     description="Products, orders and stock for Noor Foods.",
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=get_settings().cors_origins,
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_headers=["Content-Type"],
+)
+
 app.include_router(categories.router)
 app.include_router(products.router)
 app.include_router(orders.router)
+
+frontend = Path(__file__).resolve().parents[3] / "noor-foods-frontend"
+if frontend.is_dir():
+    app.mount("/store", StaticFiles(directory=frontend, html=True), name="store")
 
 
 @app.middleware("http")

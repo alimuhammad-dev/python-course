@@ -1,6 +1,7 @@
 import logging
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 DEFAULT_DATABASE_URL = (
@@ -11,7 +12,8 @@ LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s %(message)s"
 
 class Settings(BaseSettings):
     database_url: str = DEFAULT_DATABASE_URL
-    debug: bool = False
+    debug: bool = Field(default=False, validation_alias="NOOR_FOODS_DEBUG")
+    cors_origins: list[str] = ["http://127.0.0.1:5500", "http://localhost:5500"]
 
     model_config = SettingsConfigDict(
         env_file=".env", env_file_encoding="utf-8"

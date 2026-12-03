@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Ali Muhammad Saeed — software engineer, frontend developer and Forward Deployed Engineer trainee in Pakistan."
+    />
+    <title>Ali Muhammad Saeed — Software Engineer</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="icon" href="./assets/favicon.svg" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "dark";
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="shell nav flex items-center justify-between">
+      <a class="brand" href="#home"
+        >as<span>.</span><small> / ENGINEERING</small></a
+      >
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#work">Work</a><a href="#about">About</a
+        ><a href="#journey">Journey</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions flex items-center">
+        <button id="theme" aria-label="Switch color theme" title="Switch theme">
+          ◐</button
+        ><a class="outline resume" href="./assets/resume.pdf" download
+          >Résumé ↗</a
+        ><button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Toggle navigation"
+        >
+          ☰
+        </button>
+      </div>
+    </header>
+    <main id="main" class="shell">
+      <section id="home" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><i></i> SOFTWARE ENGINEER / PAKISTAN</p>
+          <h1>Engineering<br />with <em>purpose.</em></h1>
+          <p class="intro">
+            I'm <strong>Ali Muhammad Saeed</strong> — a software engineering
+            graduate building thoughtful interfaces, reliable APIs and the
+            foundation for intelligent applications.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#work">Explore my work <span>↘</span></a
+            ><a
+              class="textlink"
+              href="https://github.com/alimuhammad-dev"
+              target="_blank"
+              rel="noopener"
+              >GitHub ↗</a
+            >
+          </div>
+        </div>
+        <div
+          class="hero-art"
+          aria-label="Illustration of engineering disciplines"
+        >
+          <div class="art-top"><span>AMS / 2026</span><span>FIG. 01</span></div>
+          <svg
+            viewBox="0 0 400 320"
+            role="img"
+            aria-label="Abstract interconnected frontend, backend and AI layers"
+          >
+            <defs>
+              <pattern
+                id="dots"
+                width="20"
+                height="20"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle
+                  cx="1"
+                  cy="1"
+                  r=".7"
+                  fill="currentColor"
+                  opacity=".25"
+                />
+              </pattern>
+            </defs>
+            <rect width="400" height="320" fill="url(#dots)" />
+            <g fill="none" stroke="currentColor" stroke-width="1">
+              <path
+                opacity=".4"
+                d="M200 10V305 M25 160H375 M70 48L330 272 M330 48L70 272"
+              />
+              <circle cx="200" cy="160" r="120" opacity=".3" />
+              <circle cx="200" cy="160" r="145" opacity=".2" />
+              <path
+                d="M55 185L200 110 345 185 200 260Z M55 145L200 70 345 145 200 220Z M55 105L200 30 345 105 200 180Z"
+                fill="var(--surface)"
+              />
+              <path
+                stroke="var(--accent)"
+                stroke-width="2"
+                d="M55 105L200 30 345 105 200 180Z M200 180V260 M55 105V185 M345 105V185"
+              />
+              <path
+                opacity=".65"
+                d="M127 67L272 142 M127 142L272 67 M127 182L272 107"
+              />
+            </g>
+            <g fill="var(--accent)">
+              <circle cx="200" cy="30" r="4" />
+              <circle cx="55" cy="105" r="4" />
+              <circle cx="345" cy="105" r="4" />
+              <circle cx="200" cy="260" r="4" />
+            </g>
+            <g font-size="11" font-family="monospace" fill="currentColor">
+              <text x="15" y="95">01 / UI</text>
+              <text x="280" y="210">02 / API</text>
+              <text x="215" y="282">03 / AI</text>
+            </g>
+          </svg>
+          <div class="art-bottom">
+            <span>BUILD / CONNECT / EVOLVE</span><span>●</span>
+          </div>
+        </div>
+        <div class="hero-strip">
+          <span>01 / FRONTEND</span><span>02 / BACKEND</span
+          ><span>03 / AI ENGINEERING <small>IN PROGRESS</small></span>
+        </div>
+      </section>
+      <section id="work" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / SELECTED WORK</p>
+            <h2>Built to <em>solve.</em></h2>
+          </div>
+          <p>
+            From responsive interfaces to database-backed services. A selection
+            of practical engineering work.
+          </p>
+        </div>
+        <div id="filters" class="filters" aria-label="Filter projects"></div>
+        <div id="projects" class="project-grid"></div>
+      </section>
+      <section id="about" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / ABOUT & SKILLS</p>
+            <h2>Beyond the <em>interface.</em></h2>
+          </div>
+          <p>
+            Software engineering graduate · SZABIST Islamabad · January 2026
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I started with frontend development, turning Figma designs into
+              responsive React interfaces and connecting them to real APIs. Two
+              internships gave me experience with reusable components,
+              collaboration and practical product development.
+            </p>
+            <p>
+              Now I'm extending that foundation into Python, FastAPI, PostgreSQL
+              and AI integration through hands-on Forward Deployed Engineer
+              training.
+            </p>
+            <a
+              class="textlink"
+              href="https://www.linkedin.com/in/ali-muhammad-saeed"
+              target="_blank"
+              rel="noopener"
+              >Connect on LinkedIn ↗</a
+            >
+          </div>
+          <div id="skills" class="skills"></div>
+        </div>
+      </section>
+      <section id="journey" class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / EXPERIENCE & LEARNING</p>
+            <h2>Always <em>building.</em></h2>
+          </div>
+          <p>
+            Professional experience and the next chapter of my engineering
+            journey.
+          </p>
+        </div>
+        <div class="training">
+          <div>
+            <p class="eyebrow"><i></i> CURRENTLY TRAINING</p>
+            <h3>Forward Deployed<br />Engineer</h3>
+            <p>Edversity · Ongoing</p>
+            <a
+              class="textlink"
+              href="https://fde-program.edversity.ai/"
+              target="_blank"
+              rel="noopener"
+              >Explore program ↗</a
+            >
+          </div>
+          <div id="modules"></div>
+        </div>
+        <div class="timeline" id="experience"></div>
+      </section>
+      <section id="contact" class="section contact">
+        <p class="eyebrow">04 / GET IN TOUCH</p>
+        <h2>Let's build<br /><em>something.</em></h2>
+        <p>
+          Interested in software engineering opportunities, collaborations and
+          meaningful technical challenges.
+        </p>
+        <div class="actions">
+          <a class="primary" href="mailto:hnz.syed001@gmail.com">Say hello ↗</a
+          ><button class="outline" id="copy">Copy email</button>
+        </div>
+        <p id="copy-status" role="status"></p>
+        <div class="contact-links">
+          <a href="https://github.com/alimuhammad-dev">GitHub ↗</a
+          ><a href="https://www.linkedin.com/in/ali-muhammad-saeed"
+            >LinkedIn ↗</a
+          ><a href="./assets/resume.pdf" download>Download CV ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer class="shell footer">
+      <span>© <span id="year">2026</span> Ali Muhammad Saeed</span
+      ><span>Designed with intent.</span><a href="#home">Back to top ↑</a>
+    </footer>
+    <dialog id="detail">
+      <button id="close" aria-label="Close project details">×</button>
+      <div id="detail-content"></div>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

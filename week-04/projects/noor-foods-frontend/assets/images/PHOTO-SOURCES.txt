@@ -1,0 +1,17 @@
+Photography for Noor Foods
+Source: Pexels (https://www.pexels.com/license/)
+The following files are category and order illustrations.
+
+beverages.jpg  https://www.pexels.com/photo/different-juices-in-bottles-and-glasses-7493095/
+dairy.jpg      https://www.pexels.com/photo/close-up-shot-of-milk-in-the-jar-8064204/
+flour.jpg      https://www.pexels.com/photo/overhead-shot-of-flour-on-a-kitchen-counter-8188948/
+frozen.jpg     https://www.pexels.com/photo/frozen-green-peas-held-in-hand-close-up-35907860/
+grocery.jpg    https://www.pexels.com/photo/woman-in-grocery-store-looking-at-the-refrigerator-27175516/
+household.jpg  https://www.pexels.com/photo/cleaning-supplies-in-a-bucket-3177257/
+lentils.jpg    https://www.pexels.com/photo/close-up-of-red-lentils-on-wooden-spoons-34693984/
+oil.jpg        https://www.pexels.com/photo/bottle-of-olive-oil-20184693/
+order.jpg      https://www.pexels.com/photo/vegetables-and-fruit-in-box-4451870/
+rice.jpg       https://www.pexels.com/photo/close-up-of-uncooked-white-rice-grains-36346844/
+snacks.jpg     https://www.pexels.com/photo/close-up-of-crispy-potato-chips-in-ceramic-bowl-36673642/
+spices.jpg     https://www.pexels.com/photo/photo-of-spices-on-spoons-5107128/
+tea.jpg        https://www.pexels.com/photo/close-up-shot-of-dried-tea-leaves-6087517/

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Categories | Noor Foods</title>
+    <link rel="stylesheet" href="assets/styles/store.css" />
+    <script src="assets/scripts/shared/api.js" defer></script>
+    <script src="assets/scripts/shared/records.js" defer></script>
+    <script src="assets/scripts/pages/categories.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="index.html"
+        ><b aria-hidden="true">N</b><strong>Noor Foods</strong></a
+      ><span class="admin">Administration</span>
+      <nav aria-label="Administration pages">
+        <a href="index.html"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#index"></use></svg
+          >Overview</a
+        >
+        <a href="products.html"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#products"></use></svg
+          >Products</a
+        >
+        <a href="orders.html"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#orders"></use></svg
+          >Orders</a
+        >
+        <a href="categories.html" aria-current="page"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#categories"></use></svg
+          >Categories</a
+        >
+      </nav>
+    </header>
+    <main id="categories">
+      <header class="heading">
+        <h1>Categories</h1>
+        <button id="create" type="button">Add category</button>
+      </header>
+      <p role="status">Loading categories…</p>
+      <ul class="cards"></ul>
+      <template id="card-template">
+        <li class="card surface">
+          <article>
+            <div class="card-media">
+              <img class="card-image" alt="" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <p class="record-key"></p>
+              <h2 class="card-title"></h2>
+              <p class="card-detail"></p>
+            </div>
+            <footer class="actions"></footer>
+          </article>
+        </li>
+      </template>
+      <dialog class="surface" aria-labelledby="dialog-title">
+        <form id="record-form">
+          <h2 id="dialog-title"></h2>
+          <p id="dialog-description"></p>
+          <fieldset>
+            <label>Name<input name="name" required /></label>
+            <label
+              >Description (optional)
+              <textarea name="description" rows="3" maxlength="300"></textarea>
+            </label>
+            <label
+              >Category photo
+              <select name="photo">
+                <option value="auto">Match category name automatically</option>
+                <option value="grocery">General groceries</option>
+              </select>
+            </label>
+            <label
+              >Image link (optional)
+              <input
+                name="image_url"
+                type="url"
+                pattern="https?://.+"
+                maxlength="2083"
+                placeholder="https://example.com/photo.jpg"
+                aria-describedby="image-url-help"
+              />
+            </label>
+            <small id="image-url-help"
+              >Paste a direct HTTP or HTTPS image link to override the category
+              photo.</small
+            >
+          </fieldset>
+          <p role="alert"></p>
+          <div class="actions">
+            <button type="button" id="close-dialog">Cancel</button>
+            <button type="submit" id="confirm">Save</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overview | Noor Foods</title>
+    <link rel="stylesheet" href="assets/styles/store.css" />
+    <script src="assets/scripts/shared/api.js" defer></script>
+    <script src="assets/scripts/pages/overview.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="index.html"
+        ><b aria-hidden="true">N</b><strong>Noor Foods</strong></a
+      ><span class="admin">Administration</span>
+      <nav aria-label="Administration pages">
+        <a href="index.html" aria-current="page"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#index"></use></svg
+          >Overview</a
+        >
+        <a href="products.html"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#products"></use></svg
+          >Products</a
+        >
+        <a href="orders.html"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#orders"></use></svg
+          >Orders</a
+        >
+        <a href="categories.html"
+          ><svg class="icon" aria-hidden="true">
+            <use href="assets/images/navigation.svg#categories"></use></svg
+          >Categories</a
+        >
+      </nav>
+    </header>
+    <main id="overview">
+      <header class="heading">
+        <h1>Operations overview</h1>
+        <button id="refresh" type="button">
+          <span aria-hidden="true">&#8635;</span> Refresh
+        </button>
+      </header>
+      <section class="snapshot" aria-labelledby="snapshot-title">
+        <h2 id="snapshot-title">Order snapshot</h2>
+        <p id="scope">Loading recent order counts...</p>
+        <div class="stats">
+          <a class="metric pending" href="orders.html?status=pending"
+            ><span>Pending</span><strong id="pending">&mdash;</strong
+            ><i class="track" aria-hidden="true"></i></a
+          ><a class="metric confirmed" href="orders.html?status=confirmed"
+            ><span>Confirmed</span><strong id="confirmed">&mdash;</strong
+            ><i class="track" aria-hidden="true"></i></a
+          ><a
+            class="metric out_for_delivery"
+            href="orders.html?status=out_for_delivery"
+            ><span>Out for delivery</span
+            ><strong id="out_for_delivery">&mdash;</strong
+            ><i class="track" aria-hidden="true"></i></a
+          ><a class="metric delivered" href="orders.html?status=delivered"
+            ><span>Delivered</span><strong id="delivered">&mdash;</strong
+            ><i class="track" aria-hidden="true"></i></a
+          ><a class="metric cancelled" href="orders.html?status=cancelled"
+            ><span>Cancelled</span><strong id="cancelled">&mdash;</strong
+            ><i class="track" aria-hidden="true"></i
+          ></a>
+        </div>
+      </section>
+      <div class="panels">
+        <section class="panel surface">
+          <div class="panel-title">
+            <h2>Recent orders</h2>
+            <a href="orders.html">View orders &rarr;</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent"></tbody>
+          </table>
+          <p id="order-note" role="status"></p>
+        </section>
+        <section class="panel surface">
+          <div class="panel-title">
+            <h2>Stock watch</h2>
+            <a href="products.html">View products &rarr;</a>
+          </div>
+          <p class="subtitle">Products with zero units on hand</p>
+          <ul id="stock-watch"></ul>
+          <p id="stock-note" role="status"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
