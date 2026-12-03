@@ -91,6 +91,23 @@
               >Paste a direct HTTP or HTTPS image link to override the category
               photo.</small
             >
+            <label
+              >Upload a photo
+              <input
+                type="file"
+                id="photo-file"
+                accept="image/jpeg,image/png,image/webp"
+                aria-describedby="photo-help"
+              />
+            </label>
+            <small id="photo-help"
+              >JPEG, PNG or WebP, up to 2 MB and 16 megapixels. An uploaded
+              photo takes priority over the image link.</small
+            >
+            <label
+              ><input type="checkbox" id="remove-photo" /> Remove saved
+              upload</label
+            >
           </fieldset>
           <p role="alert"></p>
           <div class="actions">

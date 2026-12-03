@@ -2,6 +2,7 @@ from sqlalchemy.orm import selectinload
 from sqlmodel import Session, col, select
 
 from .models import (
+    ArchivedProduct,
     Category,
     City,
     Customer,
@@ -22,13 +23,17 @@ def list_categories(session: Session) -> list[Category]:
 def list_products(
     session: Session,
     *,
+    archived: bool = False,
     category_id: int | None = None,
     search: str | None = None,
     in_stock: bool | None = None,
     limit: int = 20,
     offset: int = 0,
 ) -> list[Product]:
-    statement = select(Product)
+    in_archive = select(ArchivedProduct.product_id).where(
+        ArchivedProduct.product_id == Product.product_id
+    ).exists()
+    statement = select(Product).where(in_archive if archived else ~in_archive)
 
     if category_id is not None:
         statement = statement.where(Product.category_id == category_id)
@@ -67,8 +72,12 @@ def update_product(
     return product
 
 
-def delete_product(session: Session, product: Product) -> None:
-    session.delete(product)
+def set_product_archived(session: Session, product: Product, archived: bool) -> None:
+    entry = session.get(ArchivedProduct, product.product_id)
+    if archived and entry is None:
+        session.add(ArchivedProduct(product_id=product.product_id))
+    elif not archived and entry is not None:
+        session.delete(entry)
     session.commit()
 
 

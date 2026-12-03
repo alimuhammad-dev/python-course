@@ -5,7 +5,7 @@ from sqlmodel import col, select
 
 from .. import crud
 from ..dependencies import OrderDep, SessionDep
-from ..models import Customer, Order, OrderCreate, OrderDetail, OrderItem, OrderRead, OrderStatus, OrderUpdate, Product, utc_now
+from ..models import ArchivedProduct, Customer, Order, OrderCreate, OrderDetail, OrderItem, OrderRead, OrderStatus, OrderUpdate, Product, utc_now
 
 router = APIRouter(tags=["orders"])
 
@@ -39,6 +39,8 @@ def create_order(payload: OrderCreate, session: SessionDep) -> Any:
     product = session.get(Product, payload.product_id, with_for_update=True)
     if product is None:
         raise HTTPException(404, "Product not found")
+    if session.get(ArchivedProduct, product.product_id) is not None:
+        raise HTTPException(409, "Archived products cannot be added to new orders")
     if product.is_discontinued or product.stock_quantity < payload.quantity:
         raise HTTPException(409, "Product unavailable in this quantity")
 

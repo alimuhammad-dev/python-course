@@ -3,7 +3,8 @@ const categoriesById = new Map();
 
 const loadProducts = createPager(
   "/products",
-  (p) => {
+  (p, filters) => {
+    const archived = filters.get("archived") === "true";
     const stock = p.is_discontinued
       ? "Discontinued"
       : p.stock_quantity
@@ -12,7 +13,7 @@ const loadProducts = createPager(
     addCard({
       title: p.name,
       image: categoryImage(categoriesById.get(p.category_id)),
-      imageUrl: categoriesById.get(p.category_id)?.image_url,
+      imageUrl: categoryImageUrl(categoriesById.get(p.category_id)),
       key: p.sku,
       detail: "Rs " + Number(p.unit_price).toLocaleString("en-PK"),
       facts: [
@@ -23,12 +24,14 @@ const loadProducts = createPager(
         ["Added", p.added_on],
       ],
       id: p.product_id,
-      status: stock,
-      tone: p.is_discontinued
-        ? "inactive"
-        : p.stock_quantity
-          ? "available"
-          : "unavailable",
+      actions: archived ? ["View", "Restore"] : ["View", "Edit", "Archive"],
+      status: archived ? "Archived" : stock,
+      tone:
+        archived || p.is_discontinued
+          ? "inactive"
+          : p.stock_quantity
+            ? "available"
+            : "unavailable",
     });
   },
   "No products found.",
@@ -37,6 +40,19 @@ const loadProducts = createPager(
 const resource = {
   name: "product",
   path: "/products",
+  commands: {
+    Archive: {
+      prompt: (title) =>
+        'Archive "' +
+        title +
+        '"? Existing orders can still be completed. You can restore it from Archived products.',
+      save: (path) => fetchData(path, "DELETE"),
+    },
+    Restore: {
+      prompt: (title) => 'Return "' + title + '" to the active catalog?',
+      save: (path) => fetchData(path + "/restore", "POST"),
+    },
+  },
   async prepare(editing) {
     const [categories, suppliers] = await Promise.all([
       fetchData("/categories"),

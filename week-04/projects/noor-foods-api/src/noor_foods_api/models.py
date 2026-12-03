@@ -43,11 +43,15 @@ def validate_image_url(value: str) -> str:
 CategoryImageUrl = Annotated[str, StringConstraints(strip_whitespace=True), AfterValidator(validate_image_url)]
 
 
+CategoryUpload = Annotated[str, StringConstraints(max_length=2796204)]  # 2 MiB, base64 encoded
+
+
 class CategoryCreate(SQLModel):
     name: CategoryName
     description: CategoryDescription = ""
     photo: CategoryPhoto = "auto"
     image_url: CategoryImageUrl = ""
+    upload: CategoryUpload = ""
 
 
 class CategoryUpdate(TypedDict, total=False):
@@ -55,6 +59,7 @@ class CategoryUpdate(TypedDict, total=False):
     description: CategoryDescription
     photo: CategoryPhoto
     image_url: CategoryImageUrl
+    upload: CategoryUpload
 
 
 class Category(SQLModel, table=True):
@@ -65,6 +70,15 @@ class Category(SQLModel, table=True):
     description: str = Field(default="", max_length=300)
     photo: str = Field(default="auto", max_length=20)
     image_url: str = Field(default="", sa_type=Text)
+    image_version: str | None = Field(default=None, max_length=64)
+
+
+class CategoryImage(SQLModel, table=True):
+    __tablename__ = "category_images"
+
+    category_id: int = Field(primary_key=True, foreign_key="categories.category_id", ondelete="CASCADE")
+    content_type: str = Field(max_length=20)
+    data: bytes
 
 
 # =========================
@@ -123,6 +137,13 @@ class Product(ProductBase, table=True):
     )
     sku: str = Field(sa_type=Text, unique=True)
     added_on: date = Field(default_factory=date.today)
+
+
+class ArchivedProduct(SQLModel, table=True):
+    __tablename__ = "archived_products"
+
+    product_id: int = Field(primary_key=True, foreign_key="products.product_id", ondelete="CASCADE")
+    archived_at: datetime = Field(default_factory=utc_now, sa_type=DateTime(timezone=True))
 
 
 class ProductCreate(ProductBase):

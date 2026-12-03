@@ -19,6 +19,14 @@ def get_product_or_404(product_id: int, session: SessionDep) -> Product:
     return product
 
 
+def lock_product_or_404(product_id: int, session: SessionDep) -> Product:
+    product = session.get(Product, product_id, with_for_update=True)
+    if product is None:
+        raise HTTPException(404, "Product not found")
+    return product
+
+
+LockedProductDep = Annotated[Product, Depends(lock_product_or_404)]
 ProductDep = Annotated[Product, Depends(get_product_or_404)]
 
 

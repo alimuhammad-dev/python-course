@@ -1,12 +1,12 @@
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Query, Response, status
+from fastapi import APIRouter, HTTPException, Query, Response, status
 
 from sqlmodel import select
 
 from .. import crud
-from ..dependencies import ProductDep, SessionDep
-from ..models import Supplier, ProductCreate, ProductRead, ProductUpdate
+from ..dependencies import LockedProductDep, ProductDep, SessionDep
+from ..models import ArchivedProduct, Supplier, ProductCreate, ProductRead, ProductUpdate
 
 router = APIRouter(prefix="/products", tags=["products"])
 
@@ -14,6 +14,7 @@ router = APIRouter(prefix="/products", tags=["products"])
 @router.get("", response_model=list[ProductRead])
 def list_products(
     session: SessionDep,
+    archived: bool = False,
     category_id: int | None = None,
     search: str | None = None,
     in_stock: bool | None = None,
@@ -22,6 +23,7 @@ def list_products(
 ) -> Any:
     return crud.list_products(
         session,
+        archived=archived,
         category_id=category_id,
         search=search,
         in_stock=in_stock,
@@ -54,12 +56,19 @@ def create_product(payload: ProductCreate, session: SessionDep) -> Any:
 
 @router.patch("/{product_id}", response_model=ProductRead)
 def update_product(
-    product: ProductDep, payload: ProductUpdate, session: SessionDep
+    product: LockedProductDep, payload: ProductUpdate, session: SessionDep
 ) -> Any:
+    if session.get(ArchivedProduct, product.product_id) is not None:
+        raise HTTPException(409, "Restore the product before editing it")
     return crud.update_product(session, product, payload)
 
 
 @router.delete("/{product_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_product(product: ProductDep, session: SessionDep) -> Response:
-    crud.delete_product(session, product)
+def archive_product(product: LockedProductDep, session: SessionDep) -> Response:
+    crud.set_product_archived(session, product, archived=True)
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+@router.post("/{product_id}/restore", status_code=status.HTTP_204_NO_CONTENT)
+def restore_product(product: LockedProductDep, session: SessionDep) -> Response:
+    crud.set_product_archived(session, product, archived=False)
     return Response(status_code=status.HTTP_204_NO_CONTENT)

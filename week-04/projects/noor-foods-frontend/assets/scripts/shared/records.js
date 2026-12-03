@@ -40,7 +40,7 @@ function createPager(path, renderCard, emptyMessage) {
       if (showAll) {
         offset = 0;
         if (!append) list.replaceChildren();
-        rows.forEach(renderCard);
+        rows.forEach((row) => renderCard(row, filters));
         const count = list.childElementCount;
         if (rows.length === size) {
           message.textContent =
@@ -64,7 +64,7 @@ function createPager(path, renderCard, emptyMessage) {
 
       list.replaceChildren();
       const page = rows.slice(0, size);
-      page.forEach(renderCard);
+      page.forEach((row) => renderCard(row, filters));
       offset = start;
       previous.disabled = start === 0;
       next.disabled = rows.length <= size;
@@ -138,6 +138,19 @@ const images = {
   "frozen food": "frozen",
 };
 
+function categoryImageUrl(category) {
+  if (category?.image_version) {
+    return (
+      apiUrl +
+      "/categories/" +
+      category.category_id +
+      "/image?v=" +
+      category.image_version
+    );
+  }
+  return category?.image_url;
+}
+
 function categoryImage(category) {
   if (category?.photo && category.photo !== "auto") return category.photo;
   const key = category?.name.toLowerCase();
@@ -158,6 +171,7 @@ function addCard({
   id,
   facts = [],
   editable = true,
+  actions: cardActions = ["View", "Edit", "Delete"],
 }) {
   const card = template.content.cloneNode(true);
   card.querySelector(".card-title").textContent = title;
@@ -193,7 +207,7 @@ function addCard({
     card.querySelector(".facts").append(pair);
   }
   const actions = card.querySelector(".actions");
-  for (const action of ["View", "Edit", "Delete"]) {
+  for (const action of cardActions) {
     if (action === "Edit" && !editable) continue;
     const button = document.createElement("button");
     button.type = "button";
@@ -225,6 +239,7 @@ function setOptions(select, options) {
 async function openRecord(action, id, title) {
   const version = ++dialogVersion;
   const path = id == null ? resource.path : resource.path + "/" + id;
+  const command = resource.commands?.[action];
   const editing = action === "Edit";
   const formMode = action === "Add" || editing;
   recordForm.reset();
@@ -243,11 +258,14 @@ async function openRecord(action, id, title) {
     action + " " + resource.name;
   dialog.showModal();
   try {
-    const row = id != null && action !== "Delete" ? await fetchData(path) : {};
+    const row =
+      id != null && !command && action !== "Delete"
+        ? await fetchData(path)
+        : {};
     if (version !== dialogVersion) return;
     description.textContent = "";
     if (formMode) {
-      const configure = await resource.prepare(editing);
+      const configure = await resource.prepare(editing, row);
       if (version !== dialogVersion) return;
       configure?.();
       for (const input of fields.elements) {
@@ -256,6 +274,8 @@ async function openRecord(action, id, title) {
         else input.value = row[input.name];
       }
       fields.hidden = false;
+    } else if (command) {
+      description.textContent = command.prompt(title);
     } else {
       description.textContent =
         action === "View"
@@ -264,18 +284,21 @@ async function openRecord(action, id, title) {
     }
     if (action !== "View") {
       confirmButton.hidden = false;
-      confirmButton.textContent = action === "Delete" ? "Delete" : "Save";
+      confirmButton.textContent = formMode ? "Save" : action;
       closeButton.textContent = "Cancel";
       saveRecord = async () => {
+        if (command) return command.save(path);
         if (action === "Delete") return fetchData(path, "DELETE");
         const payload = {};
         for (const input of fields.elements) {
-          if (input.disabled || input.type === "search") continue;
+          if (!input.name || input.disabled || input.type === "search")
+            continue;
           const value =
             input.type === "checkbox" ? input.checked : input.value.trim();
           if (!editing || String(row[input.name]) !== String(value))
             payload[input.name] = value;
         }
+        if (resource.preparePayload) await resource.preparePayload(payload);
         if (editing && !Object.keys(payload).length) return;
         await fetchData(path, editing ? "PATCH" : "POST", payload);
       };
