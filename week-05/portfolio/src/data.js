@@ -4,14 +4,50 @@ export const profile = {
   email: "hnz.syed001@gmail.com",
 };
 
+export const navigationSections = [
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "journey", label: "Journey" },
+  { id: "contact", label: "Contact" },
+];
+
 export const projectCategories = ["Frontend", "Backend", "Full-Stack", "AI & Automation"];
 
 export const projects = [
+  {
+    title: "Cafe Management System",
+    category: "Full-Stack",
+    status: "Repository",
+    type: "cafe",
+    description: "RestaurantOS connects table-side QR ordering to kitchen tickets, waiter requests and checkout across multiple restaurants.",
+    stack: ["Next.js", "TypeScript", "Prisma"],
+    features: ["Independent guest sessions per table", "Kitchen display with item-level status", "Separate staff and restaurant-owner workflows"],
+    lesson: "Coordinating guest orders and kitchen updates across restaurant roles.",
+    url: "https://github.com/alimuhammad-dev/Cafe-Management-System",
+    linkLabel: "View source on GitHub",
+  },
+  {
+    title: "Inventory Management System",
+    category: "Full-Stack",
+    status: "Repository",
+    type: "inventory",
+    description: "InventoryOS gives retail and wholesale vendors a catalog and stock workspace backed by tenant-isolated PostgreSQL data.",
+    stack: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL"],
+    features: ["Organization-specific catalogs", "Stock management", "PostgreSQL row-level security"],
+    lesson: "Keeping each vendor's catalog isolated across the API and database.",
+    url: "https://github.com/alimuhammad-dev/Inventory-Management-System",
+    linkLabel: "View source on GitHub",
+  },
   {
     title: "Noor Foods API",
     category: "Backend",
     status: "In progress",
     type: "api",
+    previewRoutes: [
+      ["GET", "/products", "200 OK"],
+      ["GET", "/categories", "200 OK"],
+      ["GET", "/products?page=2", "200 OK"],
+    ],
     description:
       "A database-backed REST API for a food distribution business, built around relational data and reliable application logic.",
     stack: ["Python", "FastAPI", "PostgreSQL", "SQLModel"],
@@ -44,6 +80,11 @@ export const projects = [
     category: "Backend",
     status: "Training project",
     type: "orders",
+    previewRoutes: [
+      ["GET", "/orders", "200 OK"],
+      ["POST", "/orders", "201 CREATED"],
+      ["PATCH", "/orders/{id}", "200 OK"],
+    ],
     description:
       "An order management service with CRUD endpoints, filtering, request validation and business rules.",
     stack: ["Python", "FastAPI", "Pydantic"],
@@ -75,6 +116,11 @@ export const projects = [
     category: "Backend",
     status: "Training project",
     type: "api",
+    previewRoutes: [
+      ["GET", "/products", "200 OK"],
+      ["POST", "/products", "201 CREATED"],
+      ["PATCH", "/products/{id}", "200 OK"],
+    ],
     description:
       "A product inventory API assignment focused on CRUD, validation and filtering.",
     stack: ["Python", "FastAPI", "Pydantic"],
@@ -86,32 +132,10 @@ export const projects = [
     lesson: "Structuring a consistent REST API and planning test coverage.",
   },
   {
-    title: "React To-Do List",
-    category: "Frontend",
-    status: "CV project",
-    type: "tasks",
-    description:
-      "A task manager demonstrating controlled forms, component composition and local state.",
-    stack: ["React", "Hooks", "JavaScript"],
-    features: ["Task management", "Controlled forms", "Local state"],
-    lesson: "Keeping interactive state predictable and components focused.",
-  },
-  {
-    title: "NFT Marketplace UI",
-    category: "Frontend",
-    status: "CV project",
-    type: "shop",
-    description:
-      "A responsive marketplace landing page using semantic HTML and custom CSS layouts.",
-    stack: ["HTML", "CSS", "Flexbox", "Grid"],
-    features: ["Responsive landing page", "Semantic markup", "Custom layout"],
-    lesson: "Translating visual design into adaptable web layouts.",
-  },
-  {
     title: "Personal Portfolio (React)",
     category: "Frontend",
     status: "CV project",
-    type: "tasks",
+    type: "portfolio",
     description:
       "Earlier portfolio showcasing projects, skills and contact details.",
     stack: ["React", "CSS", "Vercel"],
@@ -121,10 +145,11 @@ export const projects = [
   },
 ];
 export const skills = [
-  [
-    "Frontend",
-    "Practical experience",
-    [
+  {
+    title: "Frontend",
+    status: "Practical experience",
+    icon: "code",
+    items: [
       "HTML",
       "CSS",
       "JavaScript",
@@ -133,16 +158,18 @@ export const skills = [
       "Bootstrap",
       "Material UI",
     ],
-  ],
-  [
-    "Backend & data",
-    "Hands-on training",
-    ["Python", "FastAPI", "Pydantic", "SQLModel", "PostgreSQL", "SQL"],
-  ],
-  [
-    "Developer tools",
-    "Working knowledge",
-    [
+  },
+  {
+    title: "Backend & data",
+    status: "Hands-on training",
+    icon: "server",
+    items: ["Python", "FastAPI", "Pydantic", "SQLModel", "PostgreSQL", "SQL"],
+  },
+  {
+    title: "Developer tools",
+    status: "Working knowledge",
+    icon: "tools",
+    items: [
       "Git",
       "GitHub",
       "Docker",
@@ -152,56 +179,63 @@ export const skills = [
       "Vite",
       "Strapi",
     ],
-  ],
-  [
-    "Next steps",
-    "Currently learning",
-    ["Node.js", "Express", "MongoDB", "AI API integration"],
-  ],
+  },
+  {
+    title: "Next steps",
+    status: "Currently learning",
+    icon: "spark",
+    items: ["Node.js", "Express", "MongoDB", "AI API integration"],
+  },
 ];
 export const modules = [
-  [
-    "01",
-    "Python fundamentals",
-    "Completed",
-    "Functions, loops, JSON and file operations.",
-  ],
-  [
-    "02",
-    "Python & HTTP",
-    "Completed",
-    "Object-oriented programming, enums and HTTP requests.",
-  ],
-  [
-    "03",
-    "REST APIs",
-    "Completed",
-    "FastAPI, validation, CRUD and API clients.",
-  ],
-  [
-    "04",
-    "Database-backed APIs",
-    "In progress",
-    "PostgreSQL, Docker, SQLModel and application architecture.",
-  ],
+  {
+    number: "01",
+    title: "Python fundamentals",
+    status: "Completed",
+    description: "Functions, loops, JSON and file operations.",
+  },
+  {
+    number: "02",
+    title: "Python & HTTP",
+    status: "Completed",
+    description: "Object-oriented programming, enums and HTTP requests.",
+  },
+  {
+    number: "03",
+    title: "REST APIs",
+    status: "Completed",
+    description: "FastAPI, validation, CRUD and API clients.",
+  },
+  {
+    number: "04",
+    title: "Database-backed APIs",
+    status: "In progress",
+    description: "PostgreSQL, Docker, SQLModel and application architecture.",
+  },
 ];
+export const certificates = [
+  { title: "AI for App Building", date: "2026-08-13", url: "https://coursera.org/verify/KO47QER1UY13" },
+  { title: "AI Fundamentals", date: "2026-08-06", url: "https://coursera.org/verify/DSUNJSNDE30B" },
+  { title: "Maximize Productivity With AI Tools", date: "2026-07-27", url: "https://coursera.org/verify/E5YIW7M6NNT9" },
+];
+
 export const experience = [
-  [
-    "APR — JUL 2026",
-    "Software Engineering Intern",
-    "United Sol · Islamabad",
-    "Reusable React components, REST API integration, hooks/context and responsive interfaces in an Agile workflow.",
-  ],
-  [
-    "JAN 2026",
-    "BS Software Engineering",
-    "SZABIST · Islamabad",
-    "Completed undergraduate Software Engineering degree.",
-  ],
-  [
-    "MAY — DEC 2025",
-    "Frontend Development Intern",
-    "Webloop · Rawalpindi",
-    "Figma-to-code implementation, reusable component development and Agile collaboration.",
-  ],
+  {
+    date: "Apr – Jul 2026",
+    title: "Software Engineering Intern",
+    company: "United Sol · Islamabad",
+    description: "Reusable React components, REST API integration, hooks/context and responsive interfaces in an Agile workflow.",
+  },
+  {
+    date: "Jan 2026",
+    title: "BS Software Engineering",
+    company: "SZABIST · Islamabad",
+    description: "Completed undergraduate Software Engineering degree.",
+  },
+  {
+    date: "May – Dec 2025",
+    title: "Frontend Development Intern",
+    company: "Webloop · Rawalpindi",
+    description: "Figma-to-code implementation, reusable component development and Agile collaboration.",
+  },
 ];

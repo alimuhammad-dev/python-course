@@ -1,9 +1,7 @@
 export default function Tags({ items }) {
   return (
-    <div className="tags">
-      {items.map((item) => (
-        <span key={item}>{item}</span>
-      ))}
-    </div>
+    <ul className="tags" role="list">
+      {items.map((item) => <li key={item}>{item}</li>)}
+    </ul>
   );
 }

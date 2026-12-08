@@ -1,11 +1,11 @@
-export default function SectionHeading({ label, description, children }) {
+export default function SectionHeading({ id, label, description, children }) {
   return (
     <div className="section-heading">
       <div>
-        <p className="eyebrow">{label}</p>
-        <h2>{children}</h2>
+        <p className="eyebrow section-kicker">{label}</p>
+        <h2 id={id} tabIndex={-1}>{children}</h2>
       </div>
-      <p>{description}</p>
+      {description && <p>{description}</p>}
     </div>
   );
 }

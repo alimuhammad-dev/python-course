@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from "react";
 
 export default function useActiveSection() {
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState("home");
 
   useEffect(() => {
     const sections = Array.from(
@@ -21,7 +21,7 @@ export default function useActiveSection() {
         : sections.findLast(
             (section) => section.getBoundingClientRect().top <= offset + 1,
           );
-      setActive(current?.id ?? "");
+      setActive(current?.id ?? "home");
     }
 
     function scheduleUpdate() {

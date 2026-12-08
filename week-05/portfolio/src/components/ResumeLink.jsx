@@ -1,8 +1,8 @@
 import resumeUrl from "../../assets/resume.pdf?url";
 
-export default function ResumeLink({ className, children }) {
+export default function ResumeLink({ className, children, label }) {
   return (
-    <a className={className} href={resumeUrl} download="Ali-Muhammad-Saeed-Resume.pdf">
+    <a className={className} href={resumeUrl} aria-label={label} download="Ali-Muhammad-Saeed-Resume.pdf">
       {children}
     </a>
   );

@@ -1,101 +1,86 @@
 import { useEffect, useRef, useState } from "react";
-import useActiveSection from "../useActiveSection.js";
+import { navigationSections } from "../data.js";
+import useActiveSection from "../hooks/useActiveSection.js";
+import useTheme from "../hooks/useTheme.js";
+import Icon from "./Icon.jsx";
+import QuickSearch from "./QuickSearch.jsx";
 import ResumeLink from "./ResumeLink.jsx";
 
-const sections = ["Work", "About", "Journey", "Contact"];
+const desktop = "(min-width: 801px)";
 
-export default function Header() {
+export default function Header({ onSelectProject }) {
   const [open, setOpen] = useState(false);
   const active = useActiveSection();
-  const [light, setLight] = useState(
-    document.documentElement.dataset.theme === "light",
-  );
+  const { light, toggleTheme } = useTheme();
   const menu = useRef(null);
 
   useEffect(() => {
-    if (!open) return;
-    const observer = new ResizeObserver(([entry]) => {
-      if (entry.contentRect.width === 0) setOpen(false);
-    });
-    observer.observe(menu.current);
-    return () => observer.disconnect();
-  }, [open]);
-
-  function handleKeyDown(event) {
-    if (open && event.key === "Escape") {
-      setOpen(false);
-      menu.current.focus();
+    const viewport = window.matchMedia(desktop);
+    function closeOnDesktop(event) {
+      if (event.matches) setOpen(false);
     }
-  }
+    viewport.addEventListener("change", closeOnDesktop);
+    return () => viewport.removeEventListener("change", closeOnDesktop);
+  }, []);
 
-  function toggleTheme() {
-    const theme = light ? "dark" : "light";
-    document.documentElement.dataset.theme = theme;
-    setLight(!light);
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {
-      // The selected theme still applies when storage is unavailable.
-    }
+  function closeMenu() {
+    setOpen(false);
   }
 
   return (
-    <header className="shell nav flex items-center justify-between">
-      <a className="brand" href="#home" onClick={() => setOpen(false)}>
-        as<span>.</span>
-        <small> / ENGINEERING</small>
-      </a>
-      <div
-        className="navigation"
-        onKeyDown={handleKeyDown}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget))
-            setOpen(false);
-        }}
-      >
-        <button
-          ref={menu}
-          id="menu"
-          aria-expanded={open}
-          aria-controls="nav"
-          aria-label="Toggle navigation"
-          onClick={() => setOpen(!open)}
+    <header className="site-header">
+      <div className="shell header-inner">
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="Ali Muhammad Saeed, home">
+          <span className="brand-mark" aria-hidden="true">as<span>.</span></span>
+          <span className="brand-name">Ali M. Saeed</span>
+        </a>
+        <div
+          className="navigation"
+          onKeyDown={(event) => {
+            if (open && event.key === "Escape") {
+              closeMenu();
+              menu.current.focus();
+            }
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
+          }}
         >
-          <span aria-hidden="true">{"\u2630"}</span>
-        </button>
-        <nav
-          id="nav"
-          aria-label="Main navigation"
-          className={open ? "open" : ""}
-        >
-          {sections.map((label) => {
-            const id = label.toLowerCase();
-            return (
+          <button
+            className="icon-button menu-button"
+            ref={menu}
+            type="button"
+            aria-expanded={open}
+            aria-controls="main-navigation"
+            aria-label="Toggle navigation"
+            onClick={() => setOpen(!open)}
+          >
+            <Icon name={open ? "close" : "menu"} />
+          </button>
+          <nav id="main-navigation" aria-label="Main navigation" className={open ? "open" : ""}>
+            {navigationSections.map(({ id, label }) => (
               <a
                 key={id}
-                href={"#" + id}
+                href={`#${id}`}
                 aria-current={active === id ? "location" : undefined}
-                onClick={() => setOpen(false)}
+                onClick={closeMenu}
               >
                 {label}
               </a>
-            );
-          })}
-        </nav>
+            ))}
+          </nav>
+        </div>
+        <div className="header-actions">
+          <QuickSearch onSelectProject={onSelectProject} />
+          <button className="icon-button theme-button" type="button" aria-label="Light theme" aria-pressed={light} onClick={toggleTheme}>
+            <Icon name={light ? "moon" : "sun"} size={19} />
+          </button>
+          <ResumeLink className="button button-secondary resume" label="Résumé">
+            <span>Résumé</span> <Icon name="download" size={17} />
+          </ResumeLink>
+        </div>
       </div>
-      <div className="nav-actions flex items-center">
-        <button
-          id="theme"
-          aria-label="Light theme"
-          aria-pressed={light}
-          onClick={toggleTheme}
-        >
-          ◐
-        </button>
-        <ResumeLink className="outline resume">
-          Résumé ↗
-        </ResumeLink>
-      </div>
+      <div className="scroll-progress" aria-hidden="true" />
     </header>
   );
 }
