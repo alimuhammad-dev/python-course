@@ -6,10 +6,12 @@
     <title>Categories | Noor Foods</title>
     <link rel="stylesheet" href="assets/styles/store.css" />
     <script src="assets/scripts/shared/api.js" defer></script>
+    <script defer src="assets/scripts/shared/session.js"></script>
+    <script src="assets/scripts/shared/category-images.js" defer></script>
     <script src="assets/scripts/shared/records.js" defer></script>
     <script src="assets/scripts/pages/categories.js" defer></script>
   </head>
-  <body>
+  <body data-role="admin" hidden>
     <header class="masthead">
       <a class="brand" href="index.html"
         ><b aria-hidden="true">N</b><strong>Noor Foods</strong></a
@@ -35,6 +37,8 @@
             <use href="assets/images/navigation.svg#categories"></use></svg
           >Categories</a
         >
+      <a href="shop.html">Shop groceries &rarr;</a>
+      <button type="button" id="logout">Sign out</button>
       </nav>
     </header>
     <main id="categories">

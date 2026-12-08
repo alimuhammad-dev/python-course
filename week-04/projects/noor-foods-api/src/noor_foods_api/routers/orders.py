@@ -1,16 +1,17 @@
 from typing import Annotated, Any
 
-from fastapi import APIRouter, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlmodel import col, select
 
+from ..auth import require_admin, require_customer
 from .. import crud
 from ..dependencies import OrderDep, SessionDep
-from ..models import ArchivedProduct, Customer, Order, OrderCreate, OrderDetail, OrderItem, OrderRead, OrderStatus, OrderUpdate, Product, utc_now
+from ..models import ArchivedProduct, CartCheckout, Customer, Order, OrderCreate, OrderDetail, OrderItem, OrderRead, OrderStatus, OrderUpdate, Product, utc_now
 
 router = APIRouter(tags=["orders"])
 
 
-@router.get("/orders", response_model=list[OrderRead])
+@router.get("/orders", dependencies=[Depends(require_admin)], response_model=list[OrderRead])
 def list_orders(
     session: SessionDep,
     customer_id: int | None = None,
@@ -32,29 +33,43 @@ def list_orders(
     )
 
 
-@router.post("/orders", response_model=OrderRead, status_code=status.HTTP_201_CREATED)
+@router.post("/orders", dependencies=[Depends(require_admin)], response_model=OrderRead, status_code=status.HTTP_201_CREATED)
 def create_order(payload: OrderCreate, session: SessionDep) -> Any:
-    if session.get(Customer, payload.customer_id) is None:
-        raise HTTPException(404, "Customer not found")
-    product = session.get(Product, payload.product_id, with_for_update=True)
-    if product is None:
-        raise HTTPException(404, "Product not found")
-    if session.get(ArchivedProduct, product.product_id) is not None:
-        raise HTTPException(409, "Archived products cannot be added to new orders")
-    if product.is_discontinued or product.stock_quantity < payload.quantity:
-        raise HTTPException(409, "Product unavailable in this quantity")
+    return place_order(CartCheckout(items=[payload]), payload.customer_id, session)
 
-    order = Order(customer_id=payload.customer_id)
-    order.items.append(OrderItem(
-        product_id=payload.product_id, quantity=payload.quantity, unit_price=product.unit_price
-    ))
-    product.stock_quantity -= payload.quantity
+
+@router.post("/orders/checkout", response_model=OrderRead, status_code=status.HTTP_201_CREATED)
+def checkout(payload: CartCheckout, session: SessionDep, customer_id: Annotated[int, Depends(require_customer)]) -> Any:
+    return place_order(payload, customer_id, session)
+
+
+def place_order(payload: CartCheckout, customer_id: int, session: SessionDep) -> Any:
+    if session.get(Customer, customer_id) is None:
+        raise HTTPException(404, "Customer not found")
+
+    quantities: dict[int, int] = {}
+    for item in payload.items:
+        quantities[item.product_id] = quantities.get(item.product_id, 0) + item.quantity
+
+    order = Order(customer_id=customer_id)
+    for product_id, quantity in sorted(quantities.items()):
+        product = session.get(Product, product_id, with_for_update=True)
+        if product is None:
+            raise HTTPException(404, "Product not found")
+        if session.get(ArchivedProduct, product_id) is not None:
+            raise HTTPException(409, "Archived products cannot be added to new orders")
+        if product.is_discontinued or product.stock_quantity < quantity:
+            raise HTTPException(409, f"{product.name} is unavailable in this quantity")
+        order.items.append(OrderItem(
+            product_id=product_id, quantity=quantity, unit_price=product.unit_price
+        ))
+        product.stock_quantity -= quantity
     session.add(order)
     session.commit()
     return order
 
 
-@router.get("/orders/customers")
+@router.get("/orders/customers", dependencies=[Depends(require_admin)])
 def customer_options(session: SessionDep, search: str = "") -> list[dict]:
     statement = select(Customer.customer_id, Customer.full_name)
     if search.strip():
@@ -66,7 +81,7 @@ def customer_options(session: SessionDep, search: str = "") -> list[dict]:
     ]
 
 
-@router.get("/orders/{order_id}", response_model=OrderDetail)
+@router.get("/orders/{order_id}", dependencies=[Depends(require_admin)], response_model=OrderDetail)
 def get_order(order: OrderDep) -> Any:
     return order
 
@@ -90,7 +105,7 @@ def restore_stock(session: SessionDep, order: Order) -> None:
         product.stock_quantity += quantities[product.product_id]
 
 
-@router.patch("/orders/{order_id}", response_model=OrderRead)
+@router.patch("/orders/{order_id}", dependencies=[Depends(require_admin)], response_model=OrderRead)
 def update_order(order_id: int, payload: OrderUpdate, session: SessionDep) -> Any:
     order = lock_order(session, order_id)
     if order.status == payload.status:
@@ -106,7 +121,7 @@ def update_order(order_id: int, payload: OrderUpdate, session: SessionDep) -> An
     return order
 
 
-@router.delete("/orders/{order_id}", status_code=204)
+@router.delete("/orders/{order_id}", dependencies=[Depends(require_admin)], status_code=204)
 def delete_order(order_id: int, session: SessionDep) -> Response:
     order = lock_order(session, order_id)
     if order.status not in (OrderStatus.cancelled, OrderStatus.delivered):

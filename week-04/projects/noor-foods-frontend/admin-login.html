@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administrator sign-in | Noor Foods</title>
+  <link rel="stylesheet" href="assets/styles/shop.css">
+  <link rel="stylesheet" href="assets/styles/login.css">
+  <script defer src="assets/scripts/shared/api.js"></script>
+  <script defer src="assets/scripts/pages/login.js"></script>
+</head><body data-login="admin">
+  <header><div class="wrap nav"><span class="brand"><b>N</b> Noor Foods</span>
+    <a href="user-login.html">Customer sign-in &rarr;</a></div></header>
+  <main class="login"><h1>Administrator sign-in</h1>
+    <form id="login">
+      
+      <label>Email address<input type="email" name="email" autocomplete="username" required></label>
+      <label>Password<input type="password" name="password" autocomplete="current-password" maxlength="256" required></label>
+      <button id="submit">Sign in</button>
+    </form>
+    <p id="feedback" role="status"></p>
+  </main>
+</body></html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shop groceries | Noor Foods</title>
+  <link rel="stylesheet" href="assets/styles/shop.css">
+  <script defer src="assets/scripts/shared/api.js"></script>
+    <script defer src="assets/scripts/shared/session.js"></script>
+  <script defer src="assets/scripts/shared/category-images.js"></script>
+  <script defer src="assets/scripts/pages/shop.js"></script>
+</head>
+<body data-role="user" hidden>
+  <header><div class="wrap nav"><a class="brand" href="shop.html"><b>N</b> Noor Foods</a><button id="logout" type="button">Sign out</button><a href="#basket" id="bag">Cart (0)</a></div></header>
+  <main class="wrap">
+    <section class="hero"><div><h1>The grocery shop</h1><a href="#catalog">Browse products &darr;</a></div><img src="assets/images/grocery.jpg" alt=""></section>
+    <div class="layout"><section id="catalog"><h2>Shop groceries</h2>
+      <div class="filters"><label>Search<input type="search" id="search" placeholder="Find a product"></label>
+      <label>Category<select id="category"><option value="">All categories</option></select></label>
+      <label>Sort by<select id="sort"><option value="default">Catalog order</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A to Z</option></select></label></div>
+      <label class="check"><input type="checkbox" id="available"> In stock only</label>
+      <p id="count" role="status">Loading products&hellip;</p><div id="grid"></div>
+    </section>
+    <aside id="basket"><h2>Your cart</h2><div id="lines"></div><p class="total">Subtotal <strong id="subtotal">Rs 0</strong></p>
+      <form id="checkout"><p id="buyer"></p>
+      <button id="place" disabled>Place order</button></form><p id="notice" role="status"></p>
+    </aside></div>
+  </main>
+</body></html>

@@ -367,10 +367,17 @@ class OrderItemRead(SQLModel):
 # ORDER RESPONSE
 # =========================
 
-class OrderCreate(SQLModel):
-    customer_id: int = Field(gt=0)
+class CartItem(SQLModel):
     product_id: int = Field(gt=0)
     quantity: int = Field(gt=0)
+
+
+class OrderCreate(CartItem):
+    customer_id: int = Field(gt=0)
+
+
+class CartCheckout(SQLModel):
+    items: list[CartItem] = Field(min_length=1)
 
 
 class OrderUpdate(SQLModel):
@@ -413,3 +420,19 @@ class RiderShift(SQLModel, table=True):
         default=None,
         max_length=200,
     )
+
+class LoginAccount(SQLModel, table=True):
+    __tablename__ = "login_accounts"
+
+    email: str = Field(primary_key=True)
+    password_hash: str
+    # Only locally provisioned administrators have no linked customer.
+    customer_id: int | None = Field(default=None, foreign_key="customers.customer_id", unique=True)
+
+
+class LoginSession(SQLModel, table=True):
+    __tablename__ = "login_sessions"
+
+    token_digest: str = Field(primary_key=True)
+    email: str = Field(foreign_key="login_accounts.email", ondelete="CASCADE")
+    expires_at: datetime = Field(sa_type=DateTime(timezone=True))

@@ -4,8 +4,9 @@ from hashlib import sha256
 from io import BytesIO
 
 from PIL import Image
-from fastapi import APIRouter, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 
+from ..auth import require_admin
 from .. import crud
 from ..dependencies import SessionDep
 from ..models import Category, CategoryCreate, CategoryImage, CategoryUpdate
@@ -51,7 +52,7 @@ def list_categories(session: SessionDep) -> list[Category]:
     return crud.list_categories(session)
 
 
-@router.post("", status_code=status.HTTP_201_CREATED)
+@router.post("", dependencies=[Depends(require_admin)], status_code=status.HTTP_201_CREATED)
 def create_category(payload: CategoryCreate, session: SessionDep) -> Category:
     category = Category.model_validate(payload)
     session.add(category)
@@ -76,7 +77,7 @@ def get_category(category_id: int, session: SessionDep) -> Category:
     return category
 
 
-@router.patch("/{category_id}")
+@router.patch("/{category_id}", dependencies=[Depends(require_admin)])
 def update_category(category_id: int, payload: CategoryUpdate, session: SessionDep) -> Category:
     category = session.get(Category, category_id, with_for_update=True)
     if category is None:
@@ -91,7 +92,7 @@ def update_category(category_id: int, payload: CategoryUpdate, session: SessionD
     return category
 
 
-@router.delete("/{category_id}", status_code=204)
+@router.delete("/{category_id}", dependencies=[Depends(require_admin)], status_code=204)
 def delete_category(category_id: int, session: SessionDep) -> Response:
     session.delete(get_category(category_id, session))
     session.commit()
