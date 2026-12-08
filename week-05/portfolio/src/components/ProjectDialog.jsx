@@ -44,7 +44,7 @@ export default function ProjectDialog({ project, onClose }) {
         <p>{project.lesson}</p>
         {project.url && (
           <a className="text-link" href={project.url} target="_blank" rel="noopener">
-            {project.linkLabel ?? "Live portfolio"} <Icon name="arrowUpRight" size={17} />
+            {project.linkLabel ?? "View source on GitHub"} <Icon name="arrowUpRight" size={17} />
           </a>
         )}
       </div>

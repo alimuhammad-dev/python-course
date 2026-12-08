@@ -24,7 +24,6 @@ export const projects = [
     features: ["Independent guest sessions per table", "Kitchen display with item-level status", "Separate staff and restaurant-owner workflows"],
     lesson: "Coordinating guest orders and kitchen updates across restaurant roles.",
     url: "https://github.com/alimuhammad-dev/Cafe-Management-System",
-    linkLabel: "View source on GitHub",
   },
   {
     title: "Inventory Management System",
@@ -36,10 +35,10 @@ export const projects = [
     features: ["Organization-specific catalogs", "Stock management", "PostgreSQL row-level security"],
     lesson: "Keeping each vendor's catalog isolated across the API and database.",
     url: "https://github.com/alimuhammad-dev/Inventory-Management-System",
-    linkLabel: "View source on GitHub",
   },
   {
     title: "Noor Foods API",
+    url: `${profile.github}/python-course/tree/main/week-04/projects/noor-foods-api`,
     category: "Backend",
     status: "In progress",
     type: "api",
@@ -62,6 +61,7 @@ export const projects = [
   },
   {
     title: "Product List & Cart",
+    url: `${profile.github}/food-menu-items`,
     category: "Frontend",
     status: "Practice project",
     type: "shop",
@@ -77,6 +77,7 @@ export const projects = [
   },
   {
     title: "Orders Management API",
+    url: `${profile.github}/python-course/tree/main/week-03/orders-api`,
     category: "Backend",
     status: "Training project",
     type: "orders",
@@ -98,6 +99,7 @@ export const projects = [
   },
   {
     title: "Weather App",
+    url: `${profile.github}/weatherapp-reactjs`,
     category: "Frontend",
     status: "CV project",
     type: "weather",
@@ -113,6 +115,7 @@ export const projects = [
   },
   {
     title: "Products Management API",
+    url: `${profile.github}/python-course/tree/main/week-03/products-api`,
     category: "Backend",
     status: "Training project",
     type: "api",
@@ -140,7 +143,8 @@ export const projects = [
       "Earlier portfolio showcasing projects, skills and contact details.",
     stack: ["React", "CSS", "Vercel"],
     features: ["Project showcase", "Responsive layout", "Deployment"],
-    url: "https://ali-saeed-portfolio-19.vercel.app/",
+    url: profile.github,
+    linkLabel: "View GitHub profile",
     lesson: "Presenting engineering work on a deployed website.",
   },
 ];
