@@ -1,4 +1,11 @@
 @layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .demo-update { animation: demo-update 220ms ease-out; }
+    @keyframes demo-update {
+      from { opacity: 0.55; transform: translateY(4px); }
+    }
+  }
+
   .project-demo {
     --plate-ink: #624611;
     --plate-tint: #ead49a;

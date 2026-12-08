@@ -151,7 +151,7 @@ function CafePreview() {
     <DemoFrame icon={ListChecks} title="Kitchen ticket">
       <div className="demo-portfolio" aria-live="polite">
         <strong>Table 04 / Cappuccino</strong>
-        <p>{stages[stage]}</p>
+        <p key={stage} className="demo-update">{stages[stage]}</p>
       </div>
       <button type="button" onClick={() => setStage((stage + 1) % stages.length)}>
         {["Start preparing", "Mark ready", "New sample ticket"][stage]}
@@ -166,7 +166,7 @@ function InventoryPreview() {
     <DemoFrame icon={Layers3} title="Stock ledger">
       <div className="demo-portfolio" aria-live="polite">
         <strong>House blend / 250 g</strong>
-        <p>{stock} bags in stock</p>
+        <p key={stock} className="demo-update">{stock} bags in stock</p>
       </div>
       <div className="demo-portfolio-nav">
         <button type="button" onClick={() => setStock(count => count + 1)}>Receive one</button>
