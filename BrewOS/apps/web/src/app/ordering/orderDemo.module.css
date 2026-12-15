@@ -1,0 +1,132 @@
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(2rem, 8vw, 9rem);
+  margin-block: 2rem clamp(3rem, 5vw, 5rem);
+  padding: clamp(1.05rem, 4.6vw, 5rem) clamp(1rem, 6vw, 7rem);
+  scroll-margin-top: 1.5rem;
+  background: #efe2cc;
+  border: 1px solid #d2bfa3;
+}
+
+.copy h3 {
+  max-width: 10ch;
+  font-size: clamp(2.75rem, 5vw, 6rem);
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+
+.copy em { color: var(--rosso); }
+.copy p { max-width: 34ch; margin-top: 1.2rem; line-height: 1.65; }
+
+.phone {
+  position: relative;
+  width: min(100%, 23rem);
+  min-width: 0;
+  padding: .45rem;
+  border: 1px solid #74614e;
+  border-radius: 2.2rem;
+  background: var(--espresso);
+  box-shadow: 0 1.1rem 2.6rem rgb(55 29 14 / 18%), inset 0 0 0 1px #44332a;
+}
+
+.phone::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: .77rem;
+  left: calc(50% - 1.45rem);
+  width: 2.9rem;
+  height: .45rem;
+  border-radius: 1rem;
+  background: var(--espresso);
+}
+
+.screen {
+  overflow: hidden;
+  padding: 1.65rem clamp(.78rem, 3.4vw, 1.2rem) 1.15rem;
+  border-radius: 1.78rem;
+  background: var(--paper);
+}
+
+.menuHeader { padding-bottom: .8rem; }
+.table, .menuLegend {
+  color: #765446;
+  font: 700 .67rem/1.45 "Courier New", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.table span { padding-inline: .25rem; }
+.menuHeader h4 { font: 400 1.9rem/1.14 var(--serif); letter-spacing: -.065em; }
+.menu { min-width: 0; }
+.menuLegend { width: 100%; padding-block: .4rem; border-top: 1px solid #dacaba; }
+.menuList, .cartList { margin: 0; padding: 0; list-style: none; }
+.menuList li + li { margin-top: .22rem; }
+
+.drink {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .55rem;
+  min-height: 3.15rem;
+  padding: .32rem .42rem;
+  border: 1px solid transparent;
+}
+.drink:has(input:not([hidden])) { grid-template-columns: auto minmax(0, 1fr) auto; cursor: pointer; }
+.drink:has(input:not([hidden]):checked), .drink:has(input:not([hidden])):hover {
+  background: #f4e8d4;
+  border-color: #c9ac8d;
+}
+.drink:focus-within { outline: 2px solid var(--rosso); outline-offset: 1px; }
+.drink input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--rosso); }
+.details { display: grid; gap: .09rem; }
+.details strong, .lineHeading strong { font-size: .88rem; }
+.details small, .empty { color: #685548; font-size: .75rem; line-height: 1.4; }
+.price { white-space: nowrap; font-size: .84rem; font-variant-numeric: tabular-nums; }
+
+.add, .stepper button, .remove { min-height: 44px; cursor: pointer; }
+.add, .remove {
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.add {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  margin-block: .7rem .95rem;
+  padding-inline: .75rem;
+  background: var(--rosso);
+  color: var(--paper);
+  font-size: .84rem;
+  font-weight: 700;
+  text-align: left;
+}
+.add:hover { background: #7d221c; }
+.add:focus-visible, .stepper button:focus-visible, .remove:focus-visible { outline: 2px solid var(--rosso); outline-offset: 2px; }
+.cart { padding-top: .8rem; border-top: 1px solid #dacaba; }
+.cartHeading, .lineHeading, .lineControls { display: flex; justify-content: space-between; align-items: center; gap: .45rem; }
+.cartHeading h5 { font-size: .9rem; font-weight: 700; }
+.empty { margin-top: .25rem; }
+.cartList li { padding-block: .6rem .15rem; }
+.cartList li + li { border-top: 1px solid #dacaba; }
+.lineControls { margin-top: .35rem; }
+.stepper { display: flex; align-items: center; background: #f4e8d4; }
+.stepper button { min-width: 44px; font-size: 1.03rem; }
+.stepper button:hover { background: var(--crema); }
+.stepper span { min-width: 1.4rem; padding-inline: .15rem; font-size: .83rem; text-align: center; }
+.remove { padding-inline: .45rem; color: #872e26; font-size: .76rem; text-decoration: underline; }
+.remove:hover { color: var(--ink); }
+.announcement { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .chapter { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .phone { justify-self: center; }
+  .copy h3 { max-width: 15ch; }
+  .copy p { margin-top: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .add, .remove { transition: none; }
+}
